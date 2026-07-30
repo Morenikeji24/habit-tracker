@@ -1,3 +1,5 @@
+import { container } from "webpack";
+
 export const habitContainer = [];
 
 export class Habit {
@@ -58,4 +60,49 @@ export function loadHabits() {
   habitContainer.push(...habits);
 
   return habits;
+}
+
+export function renderHabits() {
+  const habitCardContainer = document.querySelector(".habit-list");
+  habitCardContainer.innerHTML = "";
+
+  habitContainer.forEach((habit) => {
+    const streak = trackHabit(habit.id);
+
+    const card = document.createElement("div");
+    card.classList.add("habit-card");
+    card.dataset.id = habit.id;
+
+    const cardInfo = document.createElement("div");
+    cardInfo.classList.add("habit-info");
+
+    const habitName = document.createElement("h3");
+    habitName.textContent = habit.name;
+
+    const habitNote = document.createElement("p");
+    habitNote.textContent = habit.note;
+
+    const cardStats = document.createElement("div");
+    cardStats.classList.add("habit-stats");
+
+    const habitStats = document.createElement("span");
+    habitStats.textContent = `Completed: ${streak} days`;
+
+    const cardActions = document.createElement("div");
+    cardActions.classList.add("habit-actions");
+
+    const completeButton = document.createElement("button");
+    completeButton.classList.add("complete-btn");
+    completeButton.textContent = "✓ Complete";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("delete-btn");
+    deleteButton.textContent = "Delete";
+
+    cardActions.append(completeButton, deleteButton);
+    cardStats.appendChild(habitStats);
+    cardInfo.append(habitName, habitNote);
+    card.append(cardInfo, cardActions, cardStats);
+    habitCardContainer.appendChild(card);
+  });
 }

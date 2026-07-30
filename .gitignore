@@ -3,3 +3,4 @@ node_modules
 coverage
 babel.config.js
 habit.test.js
+jest.config.js
