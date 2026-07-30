@@ -8,8 +8,6 @@ export class Habit {
     this.completed = false;
     this.completedDates = [];
   }
-
-  markComplete(date) {}
 }
 
 export function createHabit(name, note) {
@@ -20,19 +18,31 @@ export function createHabit(name, note) {
 
 export function deleteHabit(habitId) {
   const index = habitContainer.findIndex((habit) => habit.id === habitId);
-  habitContainer.splice(index, 1);
+
+  if (index !== -1) {
+    habitContainer.splice(index, 1);
+  }
 }
 
-export function toggleCompleted(habitId) {
+export function markCompleted(habitId) {
   const habit = habitContainer.find((habit) => habit.id === habitId);
+  if (!habit) {
+    return;
+  }
   const date = new Date().toISOString().split("T")[0];
 
-  habit.completed = !habit.completed;
-  habit.completedDates.push(date);
+  if (!habit.completedDates.includes(date)) {
+    habit.completed = true;
+    habit.completedDates.push(date);
+  }
 }
 
 export function trackHabit(habitId) {
   const habit = habitContainer.find((habit) => habit.id === habitId);
+
+  if (!habit) {
+    return 0;
+  }
 
   return habit.completedDates.length;
 }
@@ -42,5 +52,10 @@ export function saveHabits(habits) {
 }
 
 export function loadHabits() {
-  return JSON.parse(localStorage.getItem("habits")) || [];
+  const habits = JSON.parse(localStorage.getItem("habits")) || [];
+
+  habitContainer.length = 0;
+  habitContainer.push(...habits);
+
+  return habits;
 }
