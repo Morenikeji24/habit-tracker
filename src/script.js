@@ -22,3 +22,17 @@ export function deleteHabit(habitId) {
   const index = habitContainer.findIndex((habit) => habit.id === habitId);
   habitContainer.splice(index, 1);
 }
+
+export function toggleCompleted(habitId) {
+  const habit = habitContainer.find((habit) => habit.id === habitId);
+  const date = new Date().toISOString().split("T")[0];
+
+  habit.completed = !habit.completed;
+  habit.completedDates.push(date);
+}
+
+export function trackHabit(habitId) {
+  const habit = habitContainer.find((habit) => habit.id === habitId);
+
+  return habit.completedDates.length;
+}
