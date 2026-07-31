@@ -1,5 +1,3 @@
-import { container } from "webpack";
-
 export const habitContainer = [];
 
 export class Habit {
