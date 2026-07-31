@@ -102,7 +102,7 @@ export function renderHabits() {
     cardActions.append(completeButton, deleteButton);
     cardStats.appendChild(habitStats);
     cardInfo.append(habitName, habitNote);
-    card.append(cardInfo, cardActions, cardStats);
+    card.append(cardInfo, cardStats, cardActions);
     habitCardContainer.appendChild(card);
   });
 }

@@ -2,9 +2,12 @@ import "./styles.css";
 import {
   createHabit,
   deleteHabit,
+  loadHabits,
   markCompleted,
   renderHabits,
+  saveHabits,
   trackHabit,
+  habitContainer,
 } from "./script.js";
 
 const addButton = document.querySelector("#add-habit-btn");
@@ -15,7 +18,8 @@ addButton.addEventListener("click", (e) => {
   const habitName = document.querySelector("#habit-name").value;
   const habitNote = document.querySelector("#habit-note").value;
 
-  createHabit(habitName, habitNote);
+  const habit = createHabit(habitName, habitNote);
+  saveHabits(habitContainer);
   renderHabits();
 });
 
@@ -25,14 +29,16 @@ habitList.addEventListener("click", (e) => {
   if (e.target.matches(".delete-btn")) {
     const habitId = e.target.dataset.id;
     deleteHabit(habitId);
+    saveHabits(habitContainer);
     renderHabits();
   }
   if (e.target.matches(".complete-btn")) {
     const habitid = e.target.dataset.id;
     markCompleted(habitid);
-    trackHabit(habitid);
+    saveHabits(habitContainer);
     renderHabits();
   }
 });
 
+loadHabits();
 renderHabits();
