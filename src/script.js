@@ -91,10 +91,12 @@ export function renderHabits() {
 
     const completeButton = document.createElement("button");
     completeButton.classList.add("complete-btn");
+    completeButton.dataset.id = habit.id;
     completeButton.textContent = "✓ Complete";
 
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("delete-btn");
+    deleteButton.dataset.id = habit.id;
     deleteButton.textContent = "Delete";
 
     cardActions.append(completeButton, deleteButton);
