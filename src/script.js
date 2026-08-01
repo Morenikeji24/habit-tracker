@@ -24,6 +24,12 @@ export function deleteHabit(habitId) {
   }
 }
 
+function isCompletedToday(habit) {
+  const today = new Date().toISOString().split("T")[0];
+
+  return habit.completedDates.includes(today);
+}
+
 export function markCompleted(habitId) {
   const habit = habitContainer.find((habit) => habit.id === habitId);
   if (!habit) {
@@ -32,7 +38,6 @@ export function markCompleted(habitId) {
   const date = new Date().toISOString().split("T")[0];
 
   if (!habit.completedDates.includes(date)) {
-    habit.completed = true;
     habit.completedDates.push(date);
   }
 }
@@ -65,6 +70,7 @@ export function renderHabits() {
   habitCardContainer.innerHTML = "";
 
   habitContainer.forEach((habit) => {
+    const completedToday = isCompletedToday(habit);
     const streak = trackHabit(habit.id);
 
     const card = document.createElement("div");
@@ -93,6 +99,10 @@ export function renderHabits() {
     completeButton.classList.add("complete-btn");
     completeButton.dataset.id = habit.id;
     completeButton.textContent = "✓ Complete";
+    if (completedToday) {
+      completeButton.textContent = "Completed ✓";
+      completeButton.disabled = true;
+    }
 
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("delete-btn");

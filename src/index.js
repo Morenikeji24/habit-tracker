@@ -12,13 +12,21 @@ import {
 
 const addButton = document.querySelector("#add-habit-btn");
 const habitList = document.querySelector(".habit-list");
+const habitForm = document.querySelector(".habit-form");
 
 addButton.addEventListener("click", (e) => {
   e.preventDefault();
   const habitName = document.querySelector("#habit-name").value;
   const habitNote = document.querySelector("#habit-note").value;
 
-  const habit = createHabit(habitName, habitNote);
+  if (!habitName.trim()) {
+    alert("Habit name is required");
+    return;
+  }
+
+  createHabit(habitName, habitNote);
+  document.querySelector("#habit-name").value = "";
+  document.querySelector("#habit-note").value = "";
   saveHabits(habitContainer);
   renderHabits();
 });
